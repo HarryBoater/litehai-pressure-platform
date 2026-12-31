@@ -10,3 +10,4 @@ test-results/
 .local/
 data/uploads/
 .local-prisma-debug.log
+/static-site/
