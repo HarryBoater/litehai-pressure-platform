@@ -1,0 +1,1 @@
+export function parseSpecs(value:string):{label:string;value:string}[]{try{const v=JSON.parse(value);return Array.isArray(v)?v.filter(i=>typeof i?.label==="string"&&typeof i?.value==="string"):[];}catch{return [];}}

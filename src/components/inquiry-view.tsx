@@ -1,0 +1,17 @@
+import Link from "next/link";
+import type { Inquiry } from "@prisma/client";
+import { ArrowUpRight } from "lucide-react";
+import { statuses } from "@/lib/constants";
+import { formatDate } from "@/lib/content";
+import { EmptyState } from "./content-ui";
+import { ReplyForm, StatusForm } from "./inquiry-forms";
+
+export function StatusBadge({ status }: { status:string }) { return <span className={`status-badge status-${status.toLowerCase()}`}>{statuses[status as keyof typeof statuses]||status}</span>; }
+export function InquiryTable({ inquiries, admin=false }: { inquiries:Inquiry[];admin?:boolean }) {
+  if(!inquiries.length)return <EmptyState title="暂无咨询记录" description={admin?"客户提交工况后，咨询会显示在这里。":"从产品详情或咨询页面提交需求，技术沟通将在这里持续跟进。"}/>;
+  return <div className="table-scroll"><table className="data-table"><thead><tr><th>咨询主题</th>{admin?<th>客户</th>:null}<th>状态</th><th>创建日期</th><th><span className="sr-only">操作</span></th></tr></thead><tbody>{inquiries.map(item=><tr key={item.id}><td><Link className="table-title" href={`/${admin?"admin":"portal"}/inquiries/${item.id}`}>{item.subject}</Link><small>{item.number}</small></td>{admin?<td>{item.company}<small>{item.name}</small></td>:null}<td><StatusBadge status={item.status}/></td><td className="nowrap">{formatDate(item.createdAt)}</td><td><Link className="table-action" href={`/${admin?"admin":"portal"}/inquiries/${item.id}`} aria-label={`查看${item.subject}`}>查看<ArrowUpRight size={15} aria-hidden="true"/></Link></td></tr>)}</tbody></table></div>;
+}
+type InquiryDetailType=Inquiry&{messages:{id:string;body:string;createdAt:Date;user:{name:string;role:string}}[]};
+export function InquiryDetailView({ inquiry:i, admin=false }: { inquiry:InquiryDetailType;admin?:boolean }) {
+  return <><div className="dashboard-heading"><div><Link href={`/${admin?"admin":"portal"}/inquiries`} className="back-link">返回咨询列表</Link><h1>{i.subject}</h1><p>{i.number}　创建于 {formatDate(i.createdAt)}</p></div><StatusBadge status={i.status}/></div><div className="inquiry-detail-grid"><div><section className="panel"><h2>工况与咨询内容</h2><dl className="info-grid"><div><dt>产品 / 型号</dt><dd>{i.product||"未指定"}</dd></div><div><dt>工作介质</dt><dd>{i.medium||"待沟通"}</dd></div><div><dt>目标压力 / 流量</dt><dd>{i.pressure||"待沟通"}</dd></div><div><dt>公司名称</dt><dd>{i.company}</dd></div></dl><div className="message-original">{i.description}</div></section><section className="panel conversation-panel"><h2>沟通记录</h2>{i.messages.length?<div className="conversation">{i.messages.map(m=><article key={m.id} className={`message ${m.user.role==="ADMIN"?"message-staff":""}`}><header><strong>{m.user.role==="ADMIN"?"力特海技术支持":m.user.name}</strong><time>{formatDate(m.createdAt)}</time></header><p>{m.body}</p></article>)}</div>:<p className="muted">暂无回复。您可以在下方补充选型信息。</p>}<ReplyForm inquiryId={i.id}/></section></div><aside><section className="panel"><h2>联系资料</h2><dl className="info-stack"><dt>联系人</dt><dd>{i.name}</dd><dt>联系电话</dt><dd><a href={`tel:${i.phone}`}>{i.phone}</a></dd><dt>电子邮箱</dt><dd><a href={`mailto:${i.email}`}>{i.email}</a></dd><dt>咨询来源</dt><dd>{i.userId?"注册客户账户":"访客咨询"}</dd></dl></section>{admin?<section className="panel"><h2>处理咨询</h2><StatusForm id={i.id} status={i.status}/></section>:<section className="panel"><h2>咨询流程</h2><ol className="status-flow">{Object.entries(statuses).map(([key,label])=><li key={key} className={key===i.status?"active":""}><span/>{label}</li>)}</ol><p className="tiny muted">当前状态由技术人员根据实际处理进度更新。</p></section>}</aside></div></>;
+}

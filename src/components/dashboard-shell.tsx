@@ -1,0 +1,11 @@
+import Link from "next/link";
+import { LayoutDashboard, ClipboardList, Package, Settings, Users, FolderTree, LogOut, ArrowUpRight, UserRound, BookOpen } from "lucide-react";
+import { Brand } from "./brand";
+import { logoutAction } from "@/lib/actions/auth";
+
+export function DashboardShell({ children, user, admin = false }: { children: React.ReactNode; user: { name: string; email: string; role: string }; admin?: boolean }) {
+  const nav=admin?[
+    {href:"/admin",label:"运营概览",icon:LayoutDashboard}, {href:"/admin/inquiries",label:"咨询与商机",icon:ClipboardList}, {href:"/admin/content?kind=PRODUCT",label:"产品管理",icon:Package}, {href:"/admin/content?kind=ARTICLE",label:"文章与资讯",icon:BookOpen}, {href:"/admin/content?kind=SOLUTION",label:"行业方案",icon:FolderTree}, {href:"/admin/content?kind=PAGE",label:"公司页面",icon:BookOpen}, {href:"/admin/categories",label:"产品分类",icon:FolderTree}, {href:"/admin/users",label:"客户账户",icon:Users}, {href:"/admin/settings",label:"站点设置",icon:Settings}
+  ]:[{href:"/portal",label:"客户工作台",icon:LayoutDashboard},{href:"/portal/inquiries",label:"我的咨询",icon:ClipboardList},{href:"/portal/profile",label:"账户设置",icon:UserRound}];
+  return <div className="dashboard"><aside className="dashboard-sidebar"><Brand/><span className="workspace-label">{admin?"网站管理中心":"客户服务门户"}</span><nav aria-label={admin?"后台管理导航":"客户门户导航"}>{nav.map(item=><Link href={item.href} key={item.label}><item.icon size={18} strokeWidth={1.6} aria-hidden="true"/>{item.label}</Link>)}</nav><div className="dashboard-sidebar-bottom"><Link href="/" target="_blank">访问网站 <ArrowUpRight size={16} aria-hidden="true"/></Link>{!admin&&user.role==="ADMIN"?<Link href="/admin">进入管理后台</Link>:null}<form action={logoutAction}><button type="submit"><LogOut size={16} aria-hidden="true"/>退出登录</button></form></div></aside><div className="dashboard-body"><header className="dashboard-topbar"><span>{admin?"内容与客户咨询，统一管理。":"欢迎回来，您的技术沟通都在这里。"}</span><div className="user-chip"><span>{user.name.slice(0,1)}</span><div><strong>{user.name}</strong><small>{admin?"管理员":user.email}</small></div></div></header><main id="main-content" className="dashboard-main">{children}</main><footer className="dashboard-footer">力特海增压科技 <span>{admin?"发布内容前，请核对产品参数与适用标准。":"如需紧急协助，请通过官网公开电话联系技术人员。"}</span></footer></div></div>;
+}

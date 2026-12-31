@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
+import { Brand } from "./brand";
+import type { SiteSettings } from "@/lib/constants";
+
+export function SiteFooter({ settings: s }: { settings: SiteSettings }) {
+  return <footer className="site-footer"><div className="container"><div className="footer-top"><div><p>联系技术人员</p><h2>需要定制增压或测试方案？</h2></div><Link href="/contact" className="button button-white">提交工况需求 <ArrowUpRight size={19} aria-hidden="true"/></Link></div><div className="footer-grid"><div className="footer-brand"><Brand inverse shortName={s.shortName} tagline={s.tagline}/><p>{s.companyName}</p><span>从增压部件到测试系统<br/>服务工业现场的每一个压力需求</span></div><div><h3>产品与服务</h3><Link href="/products">产品中心</Link><Link href="/solutions">行业应用</Link><Link href="/company/service">选型与售后支持</Link><Link href="/contact">非标方案咨询</Link></div><div><h3>了解力特海</h3><Link href="/company">关于我们</Link><Link href="/resources">技术与资讯</Link><Link href="/register">注册客户账户</Link><Link href="/portal">客户门户</Link></div><div className="footer-contact"><h3>联系我们</h3><a href={`tel:${s.phone}`}><Phone size={15} aria-hidden="true"/>{s.phone}</a><a href={`mailto:${s.email}`}><Mail size={15} aria-hidden="true"/>{s.email}</a><p><MapPin size={15} aria-hidden="true"/>{s.address}</p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {s.companyName}</span><div><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{s.icp}</a><Link href="/privacy">隐私政策</Link><Link href="/terms">服务条款</Link><Link href="/admin">管理后台</Link></div></div></div></footer>;
+}

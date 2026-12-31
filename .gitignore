@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env
+*.tsbuildinfo
+prisma/*.db
+prisma/*.db-*
+public/uploads/*
+!public/uploads/.gitkeep
+test-results/
+.local/
+data/uploads/
+.local-prisma-debug.log

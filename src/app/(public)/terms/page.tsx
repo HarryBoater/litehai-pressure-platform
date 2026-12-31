@@ -1,0 +1,4 @@
+import { getSettings } from "@/lib/content";
+import { PageIntro } from "@/components/content-ui";
+export const metadata={title:"服务条款",alternates:{canonical:"/terms"}};
+export default async function TermsPage(){const s=await getSettings();return <><PageIntro title="服务条款" description="网站资料、选型咨询与客户门户的使用说明。"/><article className="container article-reading"><h2>网站服务</h2><p>本网站由{s.companyName}提供，用于展示增压设备、压力测试系统和配套产品，并提供业务咨询、账户注册及咨询记录管理。</p><h2>技术资料与采购确认</h2><p>网站中的产品说明和历史资料用于初步选型参考。技术参数、供货范围、适用介质、标准版本、报价、交付与验收条件，应以双方确认的书面文件或合同为准。提交咨询不构成下单、供货承诺或设备适用性保证。</p><h2>高压设备使用</h2><p>高压设备涉及压力与介质风险。请由具备相应能力的人员完成方案评估、安装、操作与维护，并遵循适用法规、产品说明和现场安全要求。网站文章不能代替现场风险评估或设备操作培训。</p><h2>账户与沟通</h2><p>请妥善保管登录凭据，提供真实且有权使用的业务联系信息。请勿提交违法内容、恶意请求或侵犯他人权益的信息。账户出现异常时，请及时联系网站管理人员。</p><h2>联系</h2><p>如对网站使用、咨询记录或账户有疑问，请联系 {s.email} 或 {s.phone}。</p></article></>;}

@@ -1,0 +1,267 @@
+/* Marketing pages share the public palette. Account workspaces retain light forms. */
+.public-site {
+  --base: #06111b;
+  --accent: #62e4c0;
+  --ink: #f7fbff;
+  --muted: #b6c8d4;
+  --line: #28404f;
+  --soft: #102431;
+  --navy: #164450;
+  --navy-deep: #040d15;
+  --red: var(--accent);
+  --bar: clamp(78px, 6.1vw, 100px);
+  color-scheme: dark;
+  background: var(--base);
+  color: var(--ink);
+  min-height: 100svh;
+}
+.public-site :focus-visible { outline-color: var(--accent) }
+.public-site ::selection { background: var(--accent); color: var(--base) }
+.public-site .button { border-radius: 50px; font-size: 15px; font-weight: 600; min-height: 50px; padding-inline: 25px }
+.public-site :is(.button-white, .button-red, .button-white:hover, .button-red:hover) { color: #061720 }
+.public-site :is(.button-red, .button-white:hover, .nav-cta) { background: var(--accent); color: #061720 }
+.public-site :is(.nav-cta:hover, .button-red:hover) { background: #fff }
+.public-site :is(.button-outline, .button-outline-light) { border-color: #e6f8ff8c; background: #06111b35 }
+.public-site :is(.button-outline, .button-outline-light):hover { background: #fff; color: var(--base) }
+.public-site .text-link { color: var(--accent) }
+.public-site .text-link:hover { color: white }
+.public-site .container { width: min(86%, 1420px) }
+.public-site .site-header {
+  position: sticky; top: 0; background: #06111bf5; backdrop-filter: blur(20px);
+  transition: background-color .22s; border-bottom: 1px solid #d7ebff30;
+}
+.site-header[data-clear=true] { background: transparent; backdrop-filter: none }
+.public-site .main-nav { width: min(91%, 1680px); margin: auto; height: calc(var(--bar) - 1px); gap: 18px }
+.public-site .brand small { font-size: 10px; letter-spacing: .25em; color: #dae9ef }
+.public-site .brand strong { font-size: 25px }
+.public-site .brand i { font-family: Arial, sans-serif; font-weight: 700; letter-spacing: -.04em; font-size: 22px }
+.public-site .desktop-nav { gap: clamp(21px, 2.5vw, 48px); margin: 0; height: 100% }
+.public-site .desktop-nav a { height: 100%; font-size: 15px; position: relative; font-weight: 500 }
+.desktop-nav a[aria-current], .nav-panel a[aria-current] { color: var(--accent) }
+.desktop-nav a[aria-current]::after {
+  content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--accent);
+}
+.nav-tools, .portal-nav { display: flex; align-items: center; gap: 9px; white-space: nowrap; font-size: 14px }
+.nav-tools { gap: clamp(12px, 1.5vw, 26px) }
+.nav-tools button { width: 40px; height: 44px; display: grid; place-items: center }
+.nav-tools button:hover { color: var(--accent) }
+.nav-tools .menu-toggle { display: none }
+.public-site .nav-cta { padding: 8px 19px; min-height: 42px; font-size: 14px; gap: 10px }
+.nav-panel {
+  position: absolute; top: 100%; right: 4.5%; width: min(91%, 570px); padding: 20px;
+  background: #091b28; border: 1px solid var(--line); box-shadow: 0 20px 40px #01050970;
+  border-radius: 0 0 15px 15px; max-height: calc(100dvh - var(--bar)); overflow-y: auto;
+}
+.nav-panel a { display: block; padding: 10px; border-bottom: 1px solid var(--line) }
+
+/* Full-height scenes */
+.showcase {
+  margin-top: calc(-1 * var(--bar)); overflow: hidden; position: relative;
+  isolation: isolate; background: #040f1c;
+}
+.studio, .showcase::after { position: absolute; inset: 0; z-index: -1 }
+.studio img { object-fit: cover; object-position: 59% 36%; animation: settle 1s ease-out both }
+.showcase::after {
+  content: "";
+  background: linear-gradient(90deg, #030e1bf5 0%, #051220e6 23%, #051320ad 39%, #05132008 65%),
+    linear-gradient(180deg, #021021a6, transparent 24%, transparent 64%, #03101df2);
+}
+.showcase-inner {
+  min-height: max(680px, 100svh); padding-top: var(--bar); display: flex; flex-direction: column;
+}
+.showcase-story { flex: 1; display: flex; align-items: center; padding-block: 62px; overflow-wrap: anywhere }
+.showcase-story>div { animation: enter-story .45s ease-out both; width: 54% }
+.eyebrow-label {
+  color: var(--accent); display: flex; align-items: center; gap: 15px; margin-bottom: 24px;
+  text-transform: uppercase; font: 600 12px/1.5 Arial, sans-serif; letter-spacing: .19em;
+}
+.eyebrow-label::before { content: ""; height: 2px; width: 38px; background: currentColor }
+.showcase h1 {
+  margin: 0; font-size: clamp(48px, 5.15vw, 90px); font-weight: 700; line-height: 1.24;
+  letter-spacing: -.035em; text-wrap: initial;
+}
+.showcase h1 span { display: block; white-space: pre-line }
+.showcase h1 span, .industry-copy h2 span, .process-section h2 span { color: var(--accent) }
+.showcase-story p {
+  margin: clamp(20px, 2vw, 32px) 0 clamp(30px, 3vw, 46px);
+  font-size: clamp(16px, 1.18vw, 20px); line-height: 1.95; width: min(41vw, 33em); color: #d5e1e9;
+}
+.showcase-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap }
+.showcase-actions .button { min-height: 54px; padding-inline: 28px; gap: 26px }
+.showcase-controls { display: flex; position: relative; align-items: center; justify-content: space-between; padding-bottom: clamp(30px, 5.2svh, 62px) }
+.scene-picks, .scene-arrows { display: flex; gap: 14px }
+.scene-picks button {
+  width: clamp(96px, 9vw, 160px); text-align: left; color: #c1d0d9; font-size: 14px;
+  padding: 14px 0 5px; position: relative; letter-spacing: .04em;
+}
+.scene-picks button::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: #ffffff54 }
+.scene-picks button[aria-pressed=true], .scene-picks button:hover { color: var(--accent) }
+.scene-picks button[aria-pressed=true]::before { background: var(--accent); box-shadow: 0 0 12px #62e4c04d }
+.scene-arrows button, .explore {
+  width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #e8faff87;
+  border-radius: 50%; transition: background-color .2s, color .2s;
+}
+.scene-arrows button:hover { background: white; color: var(--base) }
+.explore { position: absolute; left: calc(50% - 24px); border: 0; color: #fff }
+@keyframes enter-story { from { opacity: 0; transform: translateY(14px) } }
+@keyframes settle { from { transform: scale(1.035); opacity: .6 } }
+
+/* Industry directory and customer journey */
+.public-site .industry-section {
+  background: linear-gradient(90deg, #041320e8, #0515226e), linear-gradient(0deg, #06111b, transparent 30%, #06111b28),
+    url('/images/pressure-line.webp') center / cover;
+  scroll-margin-top: 0;
+}
+.public-site .industry-grid { align-items: center; gap: 5vw; grid-template-columns: .93fr 1.07fr; min-height: 82svh; padding-block: 112px }
+.public-site :is(.industry-copy, .process-section, .section-heading) h2 { font-size: clamp(36px, 3.75vw, 62px); line-height: 1.32 }
+.public-site .industry-copy>p { color: #d4e0e8; font-size: 16px; margin: 24px 0 34px; max-width: 29em }
+.public-site .industry-list {
+  background: #0b222f94; border: 1px solid #d2f7ff38; border-radius: 24px;
+  backdrop-filter: blur(22px); padding: 10px 30px;
+}
+.public-site .industry-list a { padding: 27px 0; border-top: 0 }
+.public-site .industry-list a:last-child { border-bottom: none }
+.public-site .industry-list a:hover { background: none }
+.public-site .industry-list a>svg:first-child, .public-site .industry-list a:hover :is(h3,svg) { color: var(--accent) }
+.public-site .industry-list h3 { font-size: clamp(18px, 1.5vw, 24px) }
+.public-site .industry-list p { color: #cadce6; font-size: 14px }
+.public-site .section-heading { align-items: flex-end; margin-bottom: 44px }
+.section-heading .eyebrow-label { margin-bottom: 13px }
+.public-site .section-heading a { margin-bottom: 7px }
+.public-site .product-quicklinks { font-size: 14px }
+.service-band { background: linear-gradient(90deg,#061421c9,#051621df 45%,#041826f2),url('/images/test-bench.webp') right center / cover }
+.public-site .process-section { align-items: center }
+.process-section .showcase-actions { gap: 30px; margin-top: 35px }
+.public-site .process-list li>span { color: var(--accent) }
+.public-site .process-list h3 { font-size: 20px }
+.public-site :is(.process-list p, .article-list p) { font-size: 14px }
+.public-site .site-footer { background: linear-gradient(140deg,#102e3e,#040f19 65%) }
+.public-site .footer-top h2 { font-size: clamp(27px,3.1vw,52px) }
+.public-site .footer-grid :is(a,p,span):not(.brand), .public-site .footer-top p { font-size: 14px }
+.public-site .footer-grid a:hover { color: var(--accent) }
+.public-site .footer-bottom { font-size: 12px }
+
+/* Catalogue, reading pages and forms */
+.public-site .page-intro {
+  background: linear-gradient(90deg, #071722 10%,#091b2bea 47%,#041520a3),url('/images/test-bench.webp') center 49% / cover;
+  border-bottom: 1px solid var(--line);
+}
+.public-site .page-intro h1 { font-size: clamp(34px,3.8vw,58px) }
+.public-site .page-intro p { color: #d5e3eb; font-size: 15px }
+.public-site :is(.breadcrumbs, .article-date, .catalog-sidebar>a>span, .contact-information li span, .auth-diagram, .search-form svg) { color: var(--muted) }
+.public-site :is(.sidebar-help, .solution-card, .auth-diagram span, .source-note, .auth-form-panel, .contact-form-panel) {
+  background: var(--soft); border-color: var(--line); border-radius: 14px;
+}
+.public-site :is(.catalog-sidebar>a, .search-form) { border-color: var(--line); border-radius: 6px }
+.public-site .catalog-sidebar>a { font-size: 14px }
+.public-site :is(.catalog-sidebar>a.active, .catalog-sidebar>a.active>span, .model-label strong) { color: var(--accent) }
+.public-site .category-tag { background: #62e4c017 }
+.public-site .detail-support { border-color: var(--accent) }
+.public-site .solution-card:hover { background: #112e3e; border-color: var(--accent) }
+.public-site :is(.product-image, .detail-image, .company-image) { border-radius: 12px }
+.public-site .company-image p, .public-site .product-card-link { color: #183144 }
+.public-site :is(.prose-content, .source-note) { color: #cbdce7 }
+.public-site .prose-content { font-size: 16px }
+.public-site .source-note { font-size: 13px; border-left-color: var(--accent) }
+.public-site :is(.search-form, .field input, .field textarea, .field select) {
+  background: #071722; border-color: #426171; border-radius: 7px; color: var(--ink); font-size: 15px;
+}
+.public-site :is(.field input, .field textarea, .field select):focus { border-color: var(--accent) }
+.public-site .search-form button { background: var(--accent); color: var(--base); font-size: 14px; border-radius: 0 6px 6px 0 }
+.public-site .search-form button:hover { background: white }
+.public-site :is(.field, .check-field, .contact-form-panel>p, .auth-form-panel>p, .form-note, .search-form input) { font-size: 14px }
+.public-site :is(input,textarea)::placeholder { color: #92aabc; font-size: 14px }
+.public-site .field-error { color: #ff9b9b }
+.public-site .catalog-main { min-width: 0; overflow-wrap: anywhere }
+.public-site .pagination { flex-wrap: wrap }
+.dashboard-sidebar { background: #061723 }
+
+@media (max-width: 1100px) {
+  .public-site .container, .public-site .main-nav { width: 91% }
+  .public-site .desktop-nav { gap: 18px }
+  .public-site .desktop-nav a { font-size: 14px }
+  .public-site .brand strong { font-size: 22px }
+  .public-site .brand i { font-size: 18px }
+  .public-site .brand small { font-size: 8px }
+  .public-site .industry-list { padding: 6px 20px }
+  .public-site .industry-grid { gap: 3vw }
+  .showcase h1 { font-size: 5.5vw }
+  .showcase-story p { font-size: 15px; width: 44vw }
+  .showcase-actions .button { padding-inline: 20px; gap: 15px }
+}
+@media (max-width: 960px) {
+  .public-site .desktop-nav { display: none }
+  .nav-tools .menu-toggle { display: grid }
+  .public-site .industry-grid { grid-template-columns: .88fr 1.12fr }
+  .public-site .industry-list a { padding: 21px 0; gap: 12px }
+  .public-site .industry-list p { font-size: 13px }
+  .studio img { object-position: 57% center }
+  .showcase::after { background: linear-gradient(90deg,#04121bfa, #041220b0 43%,transparent 75%),linear-gradient(#06111b85, transparent 30%,transparent 60%,#051421) }
+  .scene-picks button { width: 85px }
+  .public-site .footer-contact { grid-column: 1/-1 }
+}
+@media (max-width: 760px) {
+  .public-site { --bar: 68px }
+  .public-site .container { width: calc(100% - 40px) }
+  .public-site .main-nav { width: calc(100% - 32px); gap: 4px }
+  .public-site .brand { gap: 6px }
+  .site-header .brand strong { font-size: 19px }
+  .site-header .brand i { font-size: 16px; margin-left: 0 }
+  .site-header .brand small { font-size: 7px; letter-spacing: .1em }
+  .portal-nav, .explore { display: none }
+  .nav-tools { gap: 5px }
+  .nav-tools button { width: 33px }
+  .nav-panel { padding: 12px }
+  .public-site .button { font-size: 14px; min-height: 45px; padding: 10px 18px; gap: 12px }
+  .public-site .nav-cta { font-size: 12px; min-height: 36px; padding: 7px 12px; gap: 5px }
+  .showcase-inner { min-height: max(100svh, 735px) }
+  .studio { inset: auto 0 0; height: clamp(390px,55svh,570px) }
+  .studio img { object-position: 86% center }
+  .showcase::after { inset: auto 0 0; height: clamp(390px,55svh,570px); background: linear-gradient(#040f1c, #040f1c99 15%, transparent 35%, #03101c18 63%,#04111efc 98%) }
+  .showcase-story { padding: clamp(32px, 5svh, 60px) 0 clamp(218px, 29svh, 340px); align-items: start }
+  .showcase-story>div { width: 100% }
+  .eyebrow-label { font-size: 10px; letter-spacing: .15em; gap: 10px; margin-bottom: 14px }
+  .eyebrow-label::before { width: 25px }
+  .showcase h1 { font-size: clamp(35px, 10.5vw, 55px); line-height: 1.24 }
+  .showcase-story p { font-size: 14px; line-height: 1.8; margin: 16px 0 22px; width: min(100%, 33em) }
+  .showcase-actions { gap: 13px }
+  .showcase-actions .button { min-width: 126px }
+  .showcase-controls { padding-bottom: max(20px,env(safe-area-inset-bottom)) }
+  .scene-picks, .scene-arrows { gap: 8px }
+  .scene-picks button { width: clamp(58px,17vw,90px); font-size: 12px; padding: 12px 0 6px }
+  .scene-arrows button { width: 39px; height: 39px }
+  .public-site .industry-grid { grid-template-columns: 1fr; gap: 34px; padding-block: 68px }
+  .public-site .industry-copy>p { font-size: 14px; margin: 18px 0 25px }
+  .public-site .industry-list { padding: 4px 15px; border-radius: 16px }
+  .public-site .industry-list h3 { font-size: 16px }
+  .public-site .industry-list a>svg:first-child { width: 24px }
+  .public-site .industry-list p { font-size: 12px }
+  .public-site .section-heading { flex-direction: row; margin-bottom: 25px; gap: 10px }
+  .public-site .section-heading h2 { font-size: 29px }
+  .public-site .section-heading .text-link { font-size: 13px; margin-bottom: 4px }
+  .public-site .catalog-sidebar>a { font-size: 12px }
+  .public-site .product-quicklinks { font-size: 13px }
+  .public-site .article-list p { font-size: 12px }
+  .public-site .article-list>a { flex-wrap: wrap; gap: 7px }
+  .public-site .article-date { width: 100% }
+  .public-site .footer-grid :is(a,p,span):not(.brand) { font-size: 13px }
+  .public-site .footer-bottom { font-size: 11px }
+  .public-site .field :is(input,textarea,select), .public-site .search-form input { font-size: 16px }
+  .public-site .search-form button { padding-inline: 12px; font-size: 13px }
+  .public-site .contact-information li :is(a,p) { font-size: 13px }
+  .public-site .prose-content { font-size: 15px }
+}
+@media (max-width: 480px) {
+  .public-site .contact-information>ul { grid-template-columns: 1fr; gap: 14px }
+  .public-site .contact-information li :is(a,p) { font-size: 14px }
+}
+@media (max-width: 370px) {
+  .nav-cta svg, .site-header .brand i { display: none }
+  .scene-arrows { gap: 4px }
+  .scene-arrows button { width: 35px; height: 35px }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 761px) {
+  .showcase-inner { min-height: 82svh }
+  .studio img { object-position: 53% center }
+  .showcase::after { background: linear-gradient(90deg,#04121bfd, #041220bf 46%, transparent 78%), linear-gradient(#06111ba3,transparent 30%,transparent 60%,#051421) }
+}
