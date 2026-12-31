@@ -31,6 +31,28 @@
 
 需要 Node.js 22 LTS 和 npm。
 
+### 同时启动完整业务版与静态展示版
+
+完整业务版位于项目根目录，静态展示版位于 `static-site/`。可以分别在两个 PowerShell 终端中启动。
+
+在第一个终端启动完整业务版。
+
+```powershell
+cd D:\szlth
+npm run dev
+```
+
+访问 `http://localhost:3000`。首次运行时，先按下面的初始化步骤准备 `.env` 和本地数据库。
+
+在第二个终端启动静态展示版。
+
+```powershell
+cd D:\szlth\static-site
+npm run preview
+```
+
+访问 `http://localhost:4173`。如果静态页面或公开内容有更新，先在静态版目录运行 `npm run build`，再运行 `npm run preview`。
+
 ```powershell
 npm ci
 Copy-Item .env.example .env
